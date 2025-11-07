@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1MD47Q0FBN"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-logo">
+                <img src="lol.png" alt="India Got Latent Logo">
+            </a>
+            <button class="navbar-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <ul class="navbar-menu">
+                <li><a href="/" class="<%= currentPage === 'home' ? 'active' : '' %>">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#subscribe">Subscribe</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="main-content">
+            <div class="hero-text">
+                <h1>INDIA GOT LATENT</h1>
+                <p>Your Favourite Pointless Reality Show</p>
+                <a href="/episodes" class="cta-button">WATCH NOW</a>
+            </div>
+            
+            <img src="nepo.png" alt="Main Decorative Image" class="right-side-image"
+            width="400" height="400">
+        </div>
+
+        <section class="episodes-preview" id="episodes" style="height: auto !important;">
+            <div class="container" style="height: auto !important;">
+                <div class="episodes-header">
+                    <a href="/episodes" class="btn-primary">
+                        <span>View all episodes</span>
+                        <i data-lucide="arrow-right" class="icon"></i>
+                    </a>
+                </div>
+                <br> <br> <br> <br> 
+                
+                <div id="video-grid" class="video-grid">
+                    <% videos.forEach(video => { %>
+                        <div class="video-card group">
+                            <a href="/video?id=<%= video.id %>" class="block overflow-hidden rounded-lg bg-secondary hover:bg-opacity-80 transition-all duration-300">
+                                <div class="relative">
+                                    <div class="video-thumbnail">
+                                        <img src="ep<%= video.position %>.png" alt="<%= video.title %>" loading="lazy" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="video-info">
+                                        <h2 class="video-title">
+                                            <%= video.title %>
+                                        </h2>
+                                        <div class="video-meta">
+                                            <div class="video-author">
+                                                By Samay Raina
+                                            </div>
+                                            <div class="video-size">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock icon"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+                                                <span><%= video.size %></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

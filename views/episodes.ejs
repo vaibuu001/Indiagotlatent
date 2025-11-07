@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="episode.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1MD47Q0FBN"></script>
+    </head>
+<body>
+    <header class="header">
+        </header>
+
+    <main class="main">
+        <div class="episode-header">
+            <div class="container">
+                <div class="episode-header-content">
+                    <h1 class="episode-header-title">Our Episodes</h1>
+                </div>
+            </div>
+        </div>
+        
+        <div class="episodes-page">
+            <div class="container">
+                
+                <div id="video-grid" class="episodes-grid">
+                    <% videos.forEach(video => { %>
+                        <div class="video-card group">
+                            <a href="/video?id=<%= video.id %>" class="block overflow-hidden rounded-lg bg-secondary hover:bg-opacity-80 transition-all duration-300">
+                                <div class="relative">
+                                    <div class="video-thumbnail">
+                                        <img src="ep<%= video.position %>.png" alt="<%= video.title %>" loading="lazy" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="video-info">
+                                        <h2 class="video-title">
+                                            <%= video.title %>
+                                        </h2>
+                                        <div class="video-meta">
+                                            <div class="video-author">
+                                                By Samay Raina
+                                            </div>
+                                            <div class="video-size">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock icon"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+                                                <span><%= video.size %></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    <% }); %>
+                </div>
+                
+                <div id="pagination" class="pagination">
+                    <div class="pagination-content">
+                        <a href="/episodes?page=<%= pagination.currentPage - 1 %>" class="btn-secondary <%= pagination.currentPage === 1 ? 'disabled' : '' %>" <%= pagination.currentPage === 1 ? 'onclick="return false;"' : '' %>>
+                            Previous
+                        </a>
+                        
+                        <span id="page-info" class="page-info">
+                            Page <%= pagination.currentPage %> of <%= pagination.totalPages %> (<%= pagination.totalVideos %> total episodes)
+                        </span>
+                        
+                        <a href="/episodes?page=<%= pagination.currentPage + 1 %>" class="btn-primary <%= pagination.currentPage === pagination.totalPages ? 'disabled' : '' %>" <%= pagination.currentPage === pagination.totalPages ? 'onclick="return false;"' : '' %>>
+                            Next
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        </footer>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="episode.css"> 
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1MD47Q0FBN"></script>
+    </head>
+<body>
+    <header class="header">
+        </header>
+
+    <main class="main">
+        <div class="episode-header-secondary">
+            <div class="container">
+                <a href="/episodes" class="back-link">
+                    <i data-lucide="arrow-left" class="icon"></i>
+                    <span>Back to all episodes</span>
+                </a>
+                <div class="episode-title-container">
+                    <h1 class="episode-title"><%= video.title %></h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-page">
+            <div class="container">
+                <div class="video-layout">
+                    <div class="video-main">
+                        <div class="video-player-container">
+                            <div class="video-player-wrapper">
+                                <iframe class="video-iframe" src="https://www.youtube.com/embed/<%= video.id %>?autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+
+                        <div class="download-section">
+                            <div class="download-container">
+                                <div class="file-size-box">
+                                    <p class="file-size-text"><%= video.size %></p>
+                                </div>
+                                <a href="#" class="download-button" onclick="alert('Download started for <%= video.title %>!')">
+                                    <i data-lucide="download" class="icon"></i>
+                                    Download Episode
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="video-details">
+                            <div class="video-description">
+                                <h2 class="description-title">Episode Details</h2>
+                                <p class="description-text">
+                                    This is Episode <%= video.position %> of India's Got Latent, featuring the hilarious <%= video.guest %>.
+                                    Stream or download this exclusive comedy talent show episode, hosted by Samay Raina!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-sidebar">
+                        <h2 class="related-title">More Episodes</h2>
+                        <div class="related-videos">
+                            <% relatedVideos.forEach(relatedVideo => { %>
+                                <div class="related-video-card">
+                                    <a href="/video?id=<%= relatedVideo.id %>" class="related-video-link">
+                                        <div class="related-video-thumbnail-container">
+                                            <img src="ep<%= relatedVideo.position %>.png" alt="<%= relatedVideo.title %>" class="related-video-thumbnail">
+                                            <div class="related-video-play-overlay">
+                                                <i data-lucide="play" class="play-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div class="related-video-content">
+                                            <h3 class="related-video-title"><%= relatedVideo.title %></h3>
+                                            <div class="related-video-meta">
+                                                <span class="related-video-author">By Samay Raina</span>
+                                                <div class="related-video-size">
+                                                    <i data-lucide="clock" class="icon"></i>
+                                                    <span><%= relatedVideo.size %></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            <% }); %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        </footer>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
